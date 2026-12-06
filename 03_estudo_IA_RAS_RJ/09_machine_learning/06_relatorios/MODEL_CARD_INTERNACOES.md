@@ -36,7 +36,7 @@ Todas as defasagens usam apenas meses anteriores.
 
 ## Desempenho no teste
 
-- LightGBM: MAE 2,36; RMSE 3,24; R² 0,673; MAPE 12,96%.
+- LightGBM: MAE 2,30; RMSE 3,13; R² 0,694; MAPE 12,76% (com correção de Duan/smearing).
 - Naive sazonal: MAE 2,95; RMSE 3,94; R² 0,516; MAPE 17,59%.
 - Regressão linear: MAE 4,30; RMSE 5,37; R² 0,103; MAPE 25,16%.
 

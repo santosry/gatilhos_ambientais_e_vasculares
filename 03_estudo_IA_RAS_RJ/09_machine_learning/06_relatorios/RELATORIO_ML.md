@@ -1,5 +1,8 @@
 # Relatório de machine learning — Frente 03
 
+> **NOTA (atualização 05/12/2026):** este relatório descreve uma versão anterior da análise (coorte de teste de 71.623 internações) e foi **superado** pela versão atual do estudo. Os resultados vigentes estão no manuscrito `IV_KIC_Saude_Brasil_2027/paper_iv_kic_2027.docx` e nas tabelas `04_tabelas/` (ex.: `ml_mortalidade_metricas.csv`, `ml_comparacao_modelos.csv`, `ml_validacao_externa_multiestado.csv`, `ml_internacoes_metricas.csv`, `ml_imputacao_raca_metricas.csv`).
+
+
 **Data:** 03/12/2026  
 **Semente:** 20261203  
 **Base:** 222.832 internações, 42.426 óbitos, 222 estabelecimentos, nove regiões.

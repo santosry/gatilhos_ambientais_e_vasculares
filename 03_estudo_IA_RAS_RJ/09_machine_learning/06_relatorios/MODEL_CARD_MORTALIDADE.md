@@ -1,5 +1,8 @@
 # Model card — mortalidade intra-hospitalar
 
+> **NOTA (atualização 05/12/2026):** este relatório descreve uma versão anterior da análise (coorte de teste de 71.623 internações) e foi **superado** pela versão atual do estudo. Os resultados vigentes estão no manuscrito `IV_KIC_Saude_Brasil_2027/paper_iv_kic_2027.docx` e nas tabelas `04_tabelas/` (ex.: `ml_mortalidade_metricas.csv`, `ml_comparacao_modelos.csv`, `ml_validacao_externa_multiestado.csv`, `ml_internacoes_metricas.csv`, `ml_imputacao_raca_metricas.csv`).
+
+
 ## Uso pretendido
 
 Apoiar gestores, reguladores e pesquisadores na identificação de perfis de

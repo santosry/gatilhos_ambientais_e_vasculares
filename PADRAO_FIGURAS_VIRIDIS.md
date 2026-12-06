@@ -12,7 +12,3 @@ Todos os estudos deste repositório devem usar a paleta **viridis** em todas as 
 - Figuras já padronizadas: artigo cerebrovascular, artigo conjunto e Frente 03.
 - Scripts atualizados para viridis: `Revista Brasileira de Epidemiologia/preparar_figuras_manuscrito.R`, `02_DLNMs_RJ_cardiovascular/02_scripts/09_gerar_figuras.R`, `07_comparar_cerebrovascular.R` e `08b_sintese_comparacao.R`.
 - A Frente 03 já usa viridis em todos os scripts de figura.
-
-## Observação
-
-As figuras antigas da Frente 01 foram recoloridas para viridis preservando layout, dados e rótulos. As versões originais estão em `Revista Brasileira de Epidemiologia/_arquivo/figuras_cerebro_originais_2026-12-03/` e `Revista Brasileira de Epidemiologia/_arquivo/figuras_frente01_originais_2026-12-03/`.
