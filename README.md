@@ -1,9 +1,18 @@
 # Gatilhos Ambientais e Doenças Cardiovasculares e Cerebrovasculares no Rio de Janeiro
 
-[![Licença](https://img.shields.io/badge/licença-MIT-blue.svg)](LICENSE)
-[![Linguagens](https://img.shields.io/badge/linguagens-R%20%7C%20Python-276DC3.svg)](#reprodutibilidade)
-[![Dados](https://img.shields.io/badge/dados-fontes%20públicas-green.svg)](#fontes-de-dados)
+[![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-v1.2.0-blue.svg)](https://github.com/santosry/gatilhos_ambientais_e_vasculares/releases)
 [![Status](https://img.shields.io/badge/status-em%20andamento-yellow.svg)]
+[![R](https://img.shields.io/badge/R-%E2%89%A54.4-276DC3.svg)](#reprodutibilidade)
+[![Python](https://img.shields.io/badge/Python-%E2%89%A53.10-3776AB.svg)](#reprodutibilidade)
+[![Linguagens](https://img.shields.io/badge/linguagens-R%20%7C%20Python-276DC3.svg)](#reprodutibilidade)
+[![Dados](https://img.shields.io/badge/dados-fontes%20p%C3%BAblicas-green.svg)](#fontes-de-dados)
+[![Ética](https://img.shields.io/badge/%C3%A9tica-CNS%20510%2F2016-success.svg)](#fontes-de-dados)
+[![FAIR](https://img.shields.io/badge/FAIR-com%20lacunas-orange.svg)](FAIR.md)
+[![Reprodutibilidade](https://img.shields.io/badge/reprodutibilidade-scripts%20%2B%20manifesto-brightgreen.svg)](#reprodutibilidade)
+[![DOI](https://img.shields.io/badge/DOI-pendente-lightgrey.svg)](#fair-e-auditabilidade)
+[![CNPq](https://img.shields.io/badge/CNPq-170192%2F2026--1-blue.svg)](#financiamento-e-licen%C3%A7a)
+[![Último commit](https://img.shields.io/github/last-commit/santosry/gatilhos_ambientais_e_vasculares/auditoria-rbepid-2026?label=ultimo%20commit)](https://github.com/santosry/gatilhos_ambientais_e_vasculares/commits/auditoria-rbepid-2026)
 
 Repositório de pesquisa sobre a associação entre exposições ambientais
 (temperatura, umidade, índice de calor e PM2,5) e morbimortalidade por doenças
@@ -204,6 +213,23 @@ DLNM/
 ├── PADRAO_FIGURAS_VIRIDIS.md
 └── README.md
 ```
+
+### Dados e arquivos não versionados
+
+Os arquivos abaixo ficam fora do Git **apenas por limite de tamanho**, não por
+sigilo. Todos são públicos ou regeneráveis pelos scripts indicados.
+
+| Arquivo/padrão | Tamanho aprox. | Regeneração |
+|---|---|---|
+| `01_DLNMs_RJ_cerebrovascular/data_processed/modelos_dlnm_*.rds` | ~4,5 GB | `04_REANALISE_2010_2024/scripts/run_all.R` |
+| `01_DLNMs_RJ_cerebrovascular/data_processed/*.rds` | ~10 MB | scripts de preparação da Frente 01 |
+| `02_DLNMs_RJ_cardiovascular/01_dados/processados/*.rds` e `estratificado_*.csv` | ~160 MB | `02_scripts/03_construir_base_analitica.R` |
+| `03_estudo_IA_RAS_RJ/01_dados/processados/*.csv` (coortes SIH/SIM) | ~480 MB | `02_scripts/01_baixar_microdatasus.R` + `02_montar_coorte.R` |
+| `03_estudo_IA_RAS_RJ/01_dados/cnes/*.rds` e `cnes_features_ano.csv` | ~30 MB | rotinas de download CNES |
+| `03_estudo_IA_RAS_RJ/01_dados/processados/modelo_glmm_*.rds` | ~21 MB | `02_scripts/05_glmm_principal.R` / `08_glmm_robustez.R` |
+| `03_estudo_IA_RAS_RJ/09_machine_learning/03_resultados/previsoes_*.csv` | ~14 MB | scripts de treino em `02_scripts/` |
+| `03_estudo_IA_RAS_RJ/09_machine_learning/01_dados/ml_mortalidade_cnes.csv.gz` | ~5,7 MB | reprocessamento de ML |
+| `Revista Brasileira de Epidemiologia/documentos_revista/` | ~10 MB | PDFs e formulários oficiais da revista (terceiros) |
 
 ---
 
