@@ -133,7 +133,6 @@
   "citation": "CITATION.cff",
   "fair": "FAIR.md",
   "integrity_relative": "02_DLNMs_RJ_cardiovascular/04_auditoria/manifest_sha256_relativo.csv",
-  "manuscript_manifest": "Revista Brasileira de Epidemiologia/manifest_artefatos_sha256.csv",
   "softwareMetadata": "codemeta.json",
   "identifier": "https://github.com/santosry/gatilhos_ambientais_e_vasculares/tree/v1.1.0"
 }
