@@ -57,7 +57,7 @@ Rscript 02_scripts/42_figura_bayes_painel.R
 | Relatório CNES/SIDRA/espacial/Bayes | [`09_machine_learning/06_relatorios/RELATORIO_CNES_SIDRA_ESPACIAL.md`](09_machine_learning/06_relatorios/RELATORIO_CNES_SIDRA_ESPACIAL.md) |
 | Relatório final | [`12_relatorios/RELATORIO_FINAL.md`](12_relatorios/RELATORIO_FINAL.md) |
 | Auditorias | [`10_auditoria/`](10_auditoria/) |
-| Manuscrito da Frente 03 | [`08_manuscrito/`](08_manuscrito/) |
+| Declaração ética, RECORD e FAIR | [`08_manuscrito/`](08_manuscrito/) |
 | Literatura do IV KIC | [`07_literatura/kic_2027/`](07_literatura/kic_2027/) |
 
 > ⚠️ Carregar `glmmTMB` e `lme4` na mesma sessão R encerra o processo; a conferência

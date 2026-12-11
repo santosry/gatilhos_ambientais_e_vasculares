@@ -38,7 +38,7 @@ Documentar a cadeia de proveniência, os controles de integridade e os limites d
 
 - **Manifesto SHA-256:** `04_auditoria/manifest_sha256.csv`, com 95 arquivos analíticos e produtos.
 - **Manifesto com caminhos relativos:** `04_auditoria/manifest_sha256_relativo.csv`, com os mesmos 95 arquivos e caminhos relativos à raiz do repositório.
-- **Manifesto portátil do manuscrito:** `Revista Brasileira de Epidemiologia/manifest_artefatos_sha256.csv`, com caminhos relativos.
+- **Manifesto portátil do manuscrito:** mantido localmente, não versionado.
 - **Verificação:** os 95 arquivos do manifesto relativo foram conferidos e todos os hashes coincidem.
 - **Validação:** 40/40 verificações aprovadas, incluindo refit de modelo, contagens, intervalos, datas, ausência de NA nos preditores e consistência estrutural.
 - **Ambiente:** R 4.6.1; dlnm 2.4.10; MASS 7.3.66; sandwich 3.1.3; mgcv 1.9.4. Registro completo em `04_auditoria/sessionInfo.txt` e `04_auditoria/versoes_pacotes.csv`.

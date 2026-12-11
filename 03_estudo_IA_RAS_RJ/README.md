@@ -28,7 +28,7 @@ A frente combina três camadas:
 | `05_tabelas/` | Tabelas descritivas e do GLMM. |
 | `06_figuras/` | Figuras do manuscrito, exploratórias e suplementares. |
 | `07_literatura/` | `frente03/` (PDFs históricos) e `kic_2027/` (referências do IV KIC). |
-| `08_manuscrito/` | Manuscrito da Frente 03, declaração ética, RECORD e FAIR. |
+| `08_manuscrito/` | Declaração ética, RECORD, FAIR e scripts de geração. |
 | `09_machine_learning/` | Pipeline completo de IA, avaliação, robustez, modelos bayesianos e model cards. |
 | `10_auditoria/` | Auditorias do estudo, dos dados, da metodologia e plano exploratório. |
 | `11_reprodutibilidade/` | Benchmarks, manifesto SHA-256, Dockerfile e testes de regressão. |
@@ -223,13 +223,10 @@ mais estável do estudo e o mais diretamente aplicável ao planejamento.
 
 - `11_reprodutibilidade/` — ambiente, benchmarks, manifesto SHA-256, Dockerfile e testes.
 - `10_auditoria/` — auditorias e [plano exploratório](10_auditoria/PLANO_EXPLORACAO_VARIAVEIS_GLMM.md).
-- `08_manuscrito/` — manuscrito, RECORD e FAIR.
+- `08_manuscrito/` — declaração ética, RECORD e FAIR.
 - `09_machine_learning/06_relatorios/RELATORIO_CNES_SIDRA_ESPACIAL.md` — relatório
   detalhado das análises CNES, SIDRA, espaciais, 30 dias, conformal e bayesianas.
 - `07_literatura/kic_2027/` — referências e PDFs do IV KIC Saúde Brasil 2027.
 - `07_literatura/frente03/` — PDFs históricos da Frente 03.
-
-O manuscrito do IV KIC está em `../IV_KIC_Saude_Brasil_2027/`, fora desta pasta e
-não versionado no monorepo.
 
 ⬅️ [Voltar ao README do monorepo](../README.md)
