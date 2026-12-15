@@ -34,5 +34,7 @@ Revista Brasileira de Epidemiologia/
 # Frente 03: bases derivadas grandes (regeneráveis)
 03_estudo_IA_RAS_RJ/01_dados/cnes/cnes_features_ano.csv
 03_estudo_IA_RAS_RJ/01_dados/processados/coorte_30d.csv
-03_estudo_IA_RAS_RJ/09_machine_learning/01_dados/ml_mortalidade_cnes.csv.gz
-03_estudo_IA_RAS_RJ/09_machine_learning/03_resultados/previsoes_*.csv
+
+# Frente 03: artefatos necessários para auditoria e reprodução do manuscrito
+!03_estudo_IA_RAS_RJ/09_machine_learning/03_resultados/modelo_bayes_espacial.rds
+!03_estudo_IA_RAS_RJ/09_machine_learning/04_tabelas/ml_fixest_painel.rds

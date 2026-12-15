@@ -65,8 +65,12 @@ A frente combina três camadas:
 | `tmp_ipca/` | Cache da série do IPCA. |
 | `tmp_parquet/` | Intermediários regeneráveis. |
 
-Os arquivos volumosos (`.rds`, `.parquet`, coortes grandes e previsões individuais) não
-são versionados. Os scripts de aquisição e derivação permitem reconstruí-los.
+Os microdados brutos volumosos (`.rds` de SIH/SIM/CNES e `.parquet` intermediários) não
+são versionados nesta frente. Os artefatos derivados necessários à auditoria do estudo de
+ML (bases derivadas, previsões, modelos, tabelas, figuras, relatórios e manifesto SHA-256)
+estão versionados em `09_machine_learning/`; os arquivos de versões anteriores ficam em
+`09_machine_learning/08_legado_versoes_anteriores/`. Os scripts de aquisição e derivação
+permitem reconstruir os dados brutos.
 
 ---
 
@@ -149,37 +153,41 @@ motivou análise de sensibilidade específica.
 
 ### 4.2 Modelo de óbito
 
+Coorte analítica I60–I64: 174.227 internações e 38.130 óbitos; teste 2022–2024 com 60.062 internações e 11.823 óbitos.
+
 | Métrica | Valor |
 |---|---|
-| AUC | **0,678** (IC95% 0,672–0,683) |
-| PR-AUC | **0,308** |
-| Brier | **0,140** |
-| Inclinação de calibração | **0,037** |
+| AUC | **0,631** (IC95% 0,626–0,637) |
+| PR-AUC | **0,285** (IC95% 0,279–0,292) |
+| Brier | **0,154** (IC95% 0,152–0,155) |
+| Intercepto de calibração | **-0,429** (IC95% -0,476 a -0,382) |
+| Inclinação de calibração | **0,792** (IC95% 0,755–0,829) |
 | AUC em 30 dias | **0,672** (IC95% 0,646–0,701) |
 | Brier em 30 dias | **0,134** |
 
 A calibração temporal foi instável. A validação de transportabilidade em Espírito
-Santo, Minas Gerais e São Paulo manteve AUC entre **0,628 e 0,646** apenas no modelo
-reduzido, com necessidade de recalibração local.
+Santo, Minas Gerais e São Paulo manteve AUC entre **0,588 e 0,622** no modelo
+reduzido, com necessidade de recalibração local. Os modelos com variáveis do hospital
+perderam discriminação nos três estados (AUC 0,578, 0,572 e 0,626).
 
 ### 4.3 Modelo de demanda
 
 | Métrica | LightGBM | Naive sazonal |
 |---|---:|---:|
-| MAE | **2,36** | 2,95 |
-| RMSE | **3,24** | 3,94 |
-| R² | **0,673** | 0,516 |
-| MAPE | **12,96%** | 17,59% |
+| MAE | **2,30** | 2,95 |
+| RMSE | **3,13** | 3,94 |
+| R² | **0,694** | 0,516 |
+| MAPE | **12,76%** | 17,59% |
 
 O LightGBM superou o naive e os modelos ETS/ARIMA/ensemble. A demanda é o componente
 mais estável do estudo e o mais diretamente aplicável ao planejamento.
 
 ### 4.4 Análises bayesianas
 
-- **Calibração hierárquica:** intercepto **-0,56** (IC95% -0,68 a -0,44); inclinação
+- **Calibração hierárquica:** intercepto **-0,560** (ICr95% -0,683 a -0,437); inclinação
   **0,807** (0,743–0,870); inclinações por hospital entre **0,256 e 1,221**.
 - **Modelo espacial BYM2:** densidade associada ao risco municipal (**0,100**;
-  IC95% 0,029–0,170); distância à UTI sem associação (**0,0035**; -0,002 a 0,009).
+  ICr95% 0,029–0,170); distância à UTI sem associação (**0,003**; -0,002 a 0,009).
 - **Figura 2 do manuscrito:** painel com calibração por hospital e risco municipal.
 
 ### 4.5 Resultados negativos e robustez
@@ -210,7 +218,7 @@ mais estável do estudo e o mais diretamente aplicável ao planejamento.
 
 1. Ausência de NIHSS, neuroimagem, exames e reperfusão no SIH.
 2. I64 em 60,2% da coorte, refletindo codificação.
-3. Raça/cor ausente em 28,1% da coorte de ajuste.
+3. Raça/cor ausente em 25,4% da coorte de análise I60–I64.
 4. Calibração temporal instável e necessidade de recalibração local.
 5. Validação de transportabilidade retrospectiva, restrita a três estados.
 6. Análise ecológica municipal para o componente espacial.
