@@ -64,8 +64,8 @@ equidade e análises espaciais/bayesianas. Detalhes em
   cardíaca e arritmias.
 - **Frente 03:** 42.426 óbitos intra-hospitalares (19,04%); 14,5% da variação da
   letalidade ocorre entre hospitais (ICC = 0,145; MOR = 2,039), justificando o
-  modelo multinível. AUC condicional = 0,736; AUC temporal do modelo de óbito =
-  0,678.
+  modelo multinível. AUC condicional = 0,736; AUC temporal do modelo de óbito I60–I64 =
+  0,631 (IC95% 0,626–0,637), com validação de transportabilidade entre 0,588 e 0,622.
 
 As superfícies exposição–defasagem diferem entre grupos cardiovasculares e
 cerebrovasculares em 41/90 combinações, mas as diferenças de magnitude são

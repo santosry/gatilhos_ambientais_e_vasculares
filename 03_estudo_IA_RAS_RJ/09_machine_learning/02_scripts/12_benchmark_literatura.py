@@ -24,8 +24,8 @@ def benchmark():
     df = pd.read_csv(LIT)
     d = df[df.auc_plot.notna()].copy()
     nosso = pd.DataFrame([
-        {"estudo": "Nosso estudo (RJ, interno)", "auc_plot": 0.678, "tipo_dado": "Nosso estudo"},
-        {"estudo": "Nosso estudo (ES, externo)", "auc_plot": 0.628, "tipo_dado": "Nosso estudo"},
+        {"estudo": "Nosso estudo (RJ, interno)", "auc_plot": 0.631, "tipo_dado": "Nosso estudo"},
+        {"estudo": "Nosso estudo (ES, externo)", "auc_plot": 0.588, "tipo_dado": "Nosso estudo"},
     ])
     d = pd.concat([d[["estudo", "auc_plot", "tipo_dado"]], nosso], ignore_index=True)
     d = d.sort_values("auc_plot", ascending=True).reset_index(drop=True)
@@ -39,8 +39,8 @@ def benchmark():
         ax.text(row.auc_plot + 0.008, i, f"{row.auc_plot:.3f}", va="center", fontsize=8)
     ax.set_yticks(range(len(d)))
     ax.set_yticklabels(d.estudo, fontsize=8)
-    ax.axvline(0.678, color="black", ls="--", lw=1, alpha=0.7)
-    ax.axvline(0.628, color="gray", ls=":", lw=1, alpha=0.8)
+    ax.axvline(0.631, color="black", ls="--", lw=1, alpha=0.7)
+    ax.axvline(0.588, color="gray", ls=":", lw=1, alpha=0.8)
     ax.set_xlim(0.55, 1.0)
     ax.set_xlabel("AUC/AUROC reportada")
     ax.set_title("Benchmark de discriminação com a literatura")

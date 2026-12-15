@@ -6,9 +6,9 @@
 - Não há sobreposição de anos entre ajuste, calibração e teste.
 
 ## 2. Hospitais no teste
-- Hospitais no ajuste: 201
-- Hospitais no teste: 188
-- Hospitais do teste não vistos no ajuste: 21
+- Hospitais no ajuste: 192
+- Hospitais no teste: 177
+- Hospitais do teste não vistos no ajuste: 23
 - O modelo principal não usa CNES como variável; usa volume e características do hospital, permitindo escore de hospitais novos. CNES foi testado apenas em análise adicional de sensibilidade.
 
 ## 3. Variáveis proibidas
@@ -30,45 +30,47 @@
 - `log_hospital_volume`: ausência no ajuste = 0.0000; no teste = 0.0000
 
 ## 5. Desempenho e calibração
-- `logistica`: AUC = 0.6326; PR-AUC = 0.2823; Brier = 0.1426; inclinação de calibração = 0.0955.
-- `lgbm_paciente_calibrado`: AUC = 0.6279; PR-AUC = 0.2687; Brier = 0.1446; inclinação de calibração = 0.0914.
-- `lgbm_completo_calibrado`: AUC = 0.6776; PR-AUC = 0.3084; Brier = 0.1401; inclinação de calibração = 0.0371.
-- `lgbm_completo_sdh_calibrado`: AUC = 0.6777; PR-AUC = 0.3122; Brier = 0.1397; inclinação de calibração = 0.0340.
+- `logistica`: AUC = 0.6232; PR-AUC = 0.2944; Brier = 0.1535; inclinação de calibração = 0.9823.
+- `lgbm_paciente_calibrado`: AUC = 0.5978; PR-AUC = 0.2659; Brier = 0.1572; inclinação de calibração = 0.7062.
+- `lgbm_completo_calibrado`: AUC = 0.6257; PR-AUC = 0.2872; Brier = 0.1542; inclinação de calibração = 0.7784.
+- `lgbm_completo_sdh_calibrado`: AUC = 0.6315; PR-AUC = 0.2854; Brier = 0.1538; inclinação de calibração = 0.7920.
 - A calibração temporal é instável. O modelo deve ser recalibrado localmente antes de qualquer uso de gestão.
 - O modelo é de apoio à decisão e não deve ser usado para decisão clínica individual nem para ranking punitivo.
 
 ## 6. Equidade
 - Métricas por sexo, raça/cor e região foram calculadas no teste.
-- Menor AUC: regiao_saude=Metropolitana II (n=11026, AUC=0.6370).
-- Menor AUC: regiao_saude=Metropolitana I (n=30512, AUC=0.6481).
-- Menor AUC: regiao_saude=Noroeste (n=2206, AUC=0.6500).
+- Menor AUC: regiao_saude=Metropolitana I (n=27211, AUC=0.5923).
+- Menor AUC: regiao_saude=Medio Paraiba (n=5659, AUC=0.6042).
+- Menor AUC: regiao_saude=Noroeste (n=1693, AUC=0.6086).
 - Grupos com n < 50 não foram reportados.
 
 ## 7. SHAP
-- Variáveis mais importantes: cid4, idade_anos, log_hospital_volume, car_int, regiao_saude, nat_jur_lab, complex_lab, log_renda_media
+- Variáveis mais importantes: idade_anos, regiao_saude, cid4, log_hospital_volume, complex_lab, nat_jur_lab, raca_cor, log_densidade
 - As variáveis excluídas por leakage não aparecem no SHAP.
 
 ## 8. Demanda de internações
 - Comparação no teste 2022-2024:
   - `naive_sazonal`: MAE=2.951; RMSE=3.943; R²=0.516; MAPE=17.59%.
   - `regressao_linear`: MAE=4.298; RMSE=5.365; R²=0.103; MAPE=25.16%.
-  - `lgbm`: MAE=2.362; RMSE=3.238; R²=0.673; MAPE=12.96%.
+  - `lgbm`: MAE=2.302; RMSE=3.132; R²=0.694; MAPE=12.76%.
 
 ## 9. Desfecho em 30 dias
 - AUC = 0.6724 (bootstrap por hospital: 0.6461-0.7012); Brier = 0.1340; prevalência = 17.0%.
-- O desfecho primário é óbito hospitalar em até 30 dias (MORTE=1 e DIAS_PERM<=30).
+- O desfecho primário do estudo é óbito hospitalar; o óbito em até 30 dias (MORTE=1 e DIAS_PERM<=30) é análise de sensibilidade.
 - A vinculação SIH-SIM foi usada para validação e sensibilidade; o pareamento pós-alta sem identificador único foi ambíguo e não foi adotado como desfecho principal.
 
 ## 10. Análises adicionais
-- CNES e SIDRA foram testados como sensibilidade; não melhoraram a demanda (MAE 2,55 vs 2,36) nem o óbito (AUC 0,675 vs 0,678).
+- CNES e SIDRA foram testados como sensibilidade; não melhoraram a demanda (MAE 2,46 vs 2,30) nem o óbito (AUC 0,650 vs 0,631).
 - Trombólise e trombectomia não foram identificáveis no procedimento principal do SIH (zero registros).
 - Análise espacial: I de Moran 0,34 para mortalidade e 0,39 para internação; modelos espaciais reduziram o AIC.
 - Relatório: `06_relatorios/RELATORIO_CNES_SIDRA_ESPACIAL.md`.
 
 ## 11. Análise bayesiana
-- Calibração hierárquica: intercepto -0.560 e inclinação 0.807 (IC95% creível).
+- Calibração hierárquica: intercepto -0.560 e inclinação 0.807 (intervalo de credibilidade de 95%, ICr95%).
 - Modelo espacial BYM2 municipal com DIC/WAIC e risco posterior suavizado.
 - INLA usado como motor bayesiano; brms/rstan não foram usados no resultado final por falha de compilação no ambiente.
 
 ## 12. Integridade
-- 47 arquivos com hash SHA-256 em `03_resultados/manifest_ml_sha256.csv`.
+- 194 arquivos com hash SHA-256 em `03_resultados/manifest_ml_sha256.csv`.
+- O manifesto usa caminhos relativos à pasta `09_machine_learning/` e cobre dados derivados, scripts, resultados, tabelas, figuras e relatórios.
+- A pasta `08_legado_versoes_anteriores/` é preservada para rastreabilidade histórica e não deve ser usada como resultado do manuscrito.

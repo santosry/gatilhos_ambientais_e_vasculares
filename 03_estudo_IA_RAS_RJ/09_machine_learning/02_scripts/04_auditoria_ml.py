@@ -90,11 +90,11 @@ def main() -> None:
     m30 = pd.read_csv(TAB / "ml_30d_metricas.csv")
     r30 = m30.iloc[0]
     linhas.append(f"- AUC = {r30['auc']:.4f} (bootstrap por hospital: {r30['auc_lo']:.4f}-{r30['auc_hi']:.4f}); Brier = {r30['brier']:.4f}; prevalência = {100*r30['prevalencia']:.1f}%.")
-    linhas.append("- O desfecho primário é óbito hospitalar em até 30 dias (MORTE=1 e DIAS_PERM<=30).")
+    linhas.append("- O desfecho primário do estudo é óbito hospitalar; o óbito em até 30 dias (MORTE=1 e DIAS_PERM<=30) é análise de sensibilidade.")
     linhas.append("- A vinculação SIH-SIM foi usada para validação e sensibilidade; o pareamento pós-alta sem identificador único foi ambíguo e não foi adotado como desfecho principal.")
 
     linhas.append("\n## 10. Análises adicionais")
-    linhas.append("- CNES e SIDRA foram testados como sensibilidade; não melhoraram a demanda (MAE 2,55 vs 2,36) nem o óbito (AUC 0,675 vs 0,678).")
+    linhas.append("- CNES e SIDRA foram testados como sensibilidade; não melhoraram a demanda (MAE 2,46 vs 2,30) nem o óbito (AUC 0,650 vs 0,631).")
     linhas.append("- Trombólise e trombectomia não foram identificáveis no procedimento principal do SIH (zero registros).")
     linhas.append("- Análise espacial: I de Moran 0,34 para mortalidade e 0,39 para internação; modelos espaciais reduziram o AIC.")
     linhas.append("- Relatório: `06_relatorios/RELATORIO_CNES_SIDRA_ESPACIAL.md`.")
@@ -102,68 +102,39 @@ def main() -> None:
     linhas.append("\n## 11. Análise bayesiana")
     bf = pd.read_csv(TAB / "ml_bayes_calibracao_fixef.csv")
     bs = pd.read_csv(TAB / "ml_bayes_espacial_fixef.csv")
-    linhas.append("- Calibração hierárquica: intercepto " + f"{bf.loc[bf.parametro=='(Intercept)','mean'].iloc[0]:.3f}" + " e inclinação " + f"{bf.loc[bf.parametro=='logit_mean','mean'].iloc[0]:.3f}" + " (IC95% creível).")
+    linhas.append("- Calibração hierárquica: intercepto " + f"{bf.loc[bf.parametro=='(Intercept)','mean'].iloc[0]:.3f}" + " e inclinação " + f"{bf.loc[bf.parametro=='logit_mean','mean'].iloc[0]:.3f}" + " (intervalo de credibilidade de 95%, ICr95%).")
     linhas.append("- Modelo espacial BYM2 municipal com DIC/WAIC e risco posterior suavizado.")
     linhas.append("- INLA usado como motor bayesiano; brms/rstan não foram usados no resultado final por falha de compilação no ambiente.")
 
     linhas.append("\n## 12. Integridade")
-    arquivos = [
-        ML / "01_dados" / "ml_mortalidade.csv.gz",
-        ML / "01_dados" / "ml_internacoes_mensais.csv",
-        ML / "03_resultados" / "modelo_lgbm_completo.txt",
-        ML / "03_resultados" / "modelo_internacoes_lgbm.txt",
-        TAB / "ml_mortalidade_metricas.csv",
-        TAB / "ml_internacoes_metricas.csv",
-        TAB / "ml_mortalidade_equidade.csv",
-        TAB / "ml_mortalidade_shap_importancia.csv",
-        TAB / "ml_internacoes_shap_importancia.csv",
-        RES / "previsoes_teste_mortalidade.csv",
-        RES / "previsoes_internacoes_mensais.csv",
-        RES / "ml_mortalidade_shap_sample.csv",
-        FIG / "fig_ml_mortalidade_desempenho.png",
-        FIG / "fig_ml_mortalidade_desempenho_pt.png",
-        FIG / "fig_ml_mortalidade_shap_beeswarm.png",
-        FIG / "fig_ml_internacoes_demanda.png",
-        REL / "ml_mortalidade_config.json",
-        REL / "ml_internacoes_config.json",
-        REL / "MODEL_CARD_MORTALIDADE.md",
-        REL / "MODEL_CARD_INTERNACOES.md",
-        REL / "RELATORIO_CNES_SIDRA_ESPACIAL.md",
-        TAB / "ml_cnes_demanda_metricas.csv",
-        TAB / "ml_cnes_mortalidade_metricas.csv",
-        TAB / "ml_cnes_dca.csv",
-        TAB / "ml_cnes_equidade.csv",
-        TAB / "ml_sigtap_reperfusao.csv",
-        TAB / "ml_espacial_moran.csv",
-        TAB / "ml_espacial_modelos.csv",
-        FIG / "suplementares" / "fig_ml_lisa_mortalidade.png",
-        ML / "01_dados" / "ml_mortalidade_30d.csv.gz",
-        RES / "previsoes_30d.csv",
-        TAB / "ml_linkage_sih_sim_validacao.csv",
-        TAB / "ml_30d_metricas.csv",
-        TAB / "ml_30d_dca_dcurves.csv",
-        TAB / "ml_forecast_demanda_metricas.csv",
-        TAB / "ml_gam_demanda_metricas.csv",
-        TAB / "ml_gam_mortalidade_metricas.csv",
-        TAB / "ml_fixest_painel_coef.csv",
-        TAB / "ml_conformal_demanda.csv",
-        TAB / "ml_conformal_mortalidade.csv",
-        TAB / "ml_bayes_calibracao_fixef.csv",
-        TAB / "ml_bayes_calibracao_hospital.csv",
-        TAB / "ml_bayes_calibracao_diagnostico.csv",
-        TAB / "ml_bayes_espacial_fixef.csv",
-        TAB / "ml_bayes_espacial_area.csv",
-        TAB / "ml_bayes_espacial_diagnostico.csv",
-        FIG / "suplementares" / "fig_bayes_risco_30d_2024.png",
-    ]
-    manifest = []
-    for p in arquivos:
-        if p.exists():
-            manifest.append({"arquivo": str(p.relative_to(ML)), "bytes": p.stat().st_size, "sha256": sha256(p)})
-    pd.DataFrame(manifest).to_csv(RES / "manifest_ml_sha256.csv", index=False)
-    linhas.append(f"- {len(manifest)} arquivos com hash SHA-256 em `03_resultados/manifest_ml_sha256.csv`.")
+    manifest_path = RES / "manifest_ml_sha256.csv"
+    audit_path = RES / "AUDITORIA_ML.md"
+    ignorar_dir = {"__pycache__", ".ipynb_checkpoints"}
+    ignorar_nomes = {manifest_path.name, ".DS_Store"}
+    arquivos = []
+    for p in sorted(ML.rglob("*")):
+        if not p.is_file() or p.name in ignorar_nomes or p.suffix == ".pyc":
+            continue
+        if any(part in ignorar_dir for part in p.parts):
+            continue
+        arquivos.append(p)
+    if audit_path not in arquivos:
+        arquivos.append(audit_path)
+    linhas.append(f"- {len(arquivos)} arquivos com hash SHA-256 em `03_resultados/manifest_ml_sha256.csv`.")
+    linhas.append("- O manifesto usa caminhos relativos à pasta `09_machine_learning/` e cobre dados derivados, scripts, resultados, tabelas, figuras e relatórios.")
+    linhas.append("- A pasta `08_legado_versoes_anteriores/` é preservada para rastreabilidade histórica e não deve ser usada como resultado do manuscrito.")
 
-    (RES / "AUDITORIA_ML.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    # Grava primeiro a auditoria para que o hash dela entre no manifesto.
+    audit_path.write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    manifest = [
+        {
+            "arquivo": p.relative_to(ML).as_posix(),
+            "bytes": p.stat().st_size,
+            "sha256": sha256(p),
+        }
+        for p in arquivos
+    ]
+    pd.DataFrame(manifest).to_csv(manifest_path, index=False)
     print("Auditoria salva em", RES / "AUDITORIA_ML.md")
 
 

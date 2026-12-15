@@ -14,8 +14,8 @@ RES = ML / "03_resultados"; TAB = ML / "04_tabelas"
 FIG = EVENT / "figuras"; FIG.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans", "font.size": 11,
-    "axes.titlesize": 12, "axes.labelsize": 11,
+    "font.family": "DejaVu Sans", "font.size": 10,
+    "axes.titlesize": 11, "axes.labelsize": 10,
     "xtick.labelsize": 9, "ytick.labelsize": 9, "legend.fontsize": 8,
 })
 
@@ -26,7 +26,7 @@ models = ["p_LightGBM + SDH", "p_XGBoost + SDH", "p_Random Forest + SDH", "p_EBM
 labels = ["LightGBM", "XGBoost", "Random Forest", "EBM"]
 colors = plt.cm.viridis(np.linspace(0.12, 0.88, len(models)))
 
-fig, axes = plt.subplots(3, 2, figsize=(9, 12.5))
+fig, axes = plt.subplots(2, 3, figsize=(11, 6.33))
 ax = axes[0, 0]
 for c, m, lab in zip(colors, models, labels):
     fpr, tpr, _ = roc_curve(y, p[m])
@@ -49,7 +49,7 @@ ax.set_xlabel("probabilidade prevista"); ax.set_ylabel("frequência observada")
 ax.set_title("B. Calibração no teste")
 ax.legend(frameon=False); ax.grid(alpha=0.2)
 
-ax = axes[1, 0]
+ax = axes[0, 2]
 imp = pd.read_csv(TAB / "ml_mortalidade_shap_importancia.csv").head(10).iloc[::-1]
 ax.barh(imp["variavel"], imp["mean_abs_shap"], color=plt.cm.viridis(np.linspace(0.2, 0.85, len(imp))))
 ax.set_xlabel("|SHAP| médio"); ax.set_title("C. Importância SHAP do LightGBM")
@@ -60,7 +60,7 @@ estados = ["ES", "MG", "SP"]
 patient = ext[(ext.modelo == "so_paciente") & (ext.conjunto == "2022-2024 bruto")].set_index("estado").loc[estados]
 hospital = ext[(ext.modelo == "paciente_hospital") & (ext.conjunto == "2022-2024 bruto")].set_index("estado").loc[estados]
 x = np.arange(len(estados)); w = 0.36
-ax = axes[1, 1]
+ax = axes[1, 0]
 ax.bar(x-w/2, patient.auc, w, color=colors[0], label="Só paciente")
 ax.bar(x+w/2, hospital.auc, w, color=colors[2], label="Paciente + hospital")
 for i,(a,b) in enumerate(zip(patient.auc, hospital.auc)):
@@ -71,7 +71,7 @@ ax.set_ylim(0.55, 0.70); ax.set_ylabel("AUC")
 ax.set_title("D. Transportabilidade por estado")
 ax.legend(frameon=False); ax.grid(axis="y", alpha=0.2)
 
-ax = axes[2, 0]
+ax = axes[1, 1]
 recal = ext[(ext.modelo == "so_paciente") & (ext.conjunto == "2023-2024 recalibrado local")].set_index("estado").loc[estados]
 ax.bar(x-w/2, patient.brier, w, color=colors[0], label="Brier bruto")
 ax.bar(x+w/2, recal.brier, w, color=colors[3], label="Brier recalibrado")
@@ -91,12 +91,12 @@ g = dem.groupby("ano_mes").apply(
     lambda d: pd.Series({"obs": _wavg(d, "taxa_internacao"), "pred": _wavg(d, "p_lgbm")}),
     include_groups=False
 ).reset_index()
-axes[2,1].plot(g.ano_mes, g.obs, color=colors[1], lw=1.8, label="Observado")
-axes[2,1].plot(g.ano_mes, g.pred, color=colors[0], lw=1.8, ls="--", label="Previsto")
-axes[2,1].set_title("F. Demanda mensal no teste")
-axes[2,1].set_xlabel("Mês"); axes[2,1].set_ylabel("Taxa por 100 mil (média ponderada)")
-axes[2,1].legend(frameon=False); axes[2,1].grid(alpha=0.2)
-axes[2,1].tick_params(axis="x", rotation=45)
+axes[1,2].plot(g.ano_mes, g.obs, color=colors[1], lw=1.8, label="Observado")
+axes[1,2].plot(g.ano_mes, g.pred, color=colors[0], lw=1.8, ls="--", label="Previsto")
+axes[1,2].set_title("F. Demanda mensal no teste")
+axes[1,2].set_xlabel("Mês"); axes[1,2].set_ylabel("Taxa por 100 mil (média ponderada)")
+axes[1,2].legend(frameon=False); axes[1,2].grid(alpha=0.2)
+axes[1,2].tick_params(axis="x", rotation=45)
 
 fig.tight_layout()
 out = FIG / "figura1_ia_desempenho.jpg"
